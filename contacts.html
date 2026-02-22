@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Зв'яжіться з графічним дизайнером Аня Ковальська. Обговоримо ваш проект — брендинг, логотип, UI/UX.">
+  <meta property="og:title" content="Контакти — Аня Ковальська, Графічний Дизайнер">
+  <meta property="og:description" content="Залиште заявку або зв'яжіться напряму. Відповідаю протягом 24 годин.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://picsum.photos/1200/630?random=30">
+  <title>Контакти — Аня Ковальська</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- PAGE LOADER -->
+  <div id="loader" role="status" aria-label="Завантаження сторінки">
+    <div class="loader-inner">
+      <div class="loader-logo">АНЯ<span>.</span>КВЛ</div>
+      <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div id="cursorDot" aria-hidden="true"></div>
+  <div id="cursorRing" aria-hidden="true"></div>
+
+  <header>
+    <a href="index.html" class="logo" aria-label="АНЯ.КВЛ — Аня Ковальська, на головну">АНЯ<span>.</span>КВЛ</a>
+    <nav aria-label="Основна навігація">
+      <a href="index.html" data-num="01">Головна</a>
+      <a href="catalog.html" data-num="02">Каталог</a>
+      <a href="contacts.html" data-num="03" class="active" aria-current="page">Контакти</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero" aria-labelledby="contacts-heading">
+      <div class="grid-decoration" aria-hidden="true"></div>
+      <p class="page-hero-label">Контакти / Зв'язок</p>
+      <h1 id="contacts-heading">Почнемо<br>роботу</h1>
+      <p class="page-hero-sub">Розкажіть про ваш проект — я відповім протягом 24 годин.</p>
+    </section>
+
+    <!-- CONTACT LAYOUT -->
+    <div class="contact-layout reveal">
+
+      <!-- LEFT: Info -->
+      <aside class="contact-info" aria-label="Контактна інформація">
+        <h2>Де мене знайти</h2>
+        <div class="info-block">
+          <div class="info-item">
+            <span class="info-item-label">Email</span>
+            <span class="info-item-value"><a href="mailto:anya@design.ua">anya@design.ua</a></span>
+          </div>
+          <div class="info-item">
+            <span class="info-item-label">Телефон</span>
+            <span class="info-item-value"><a href="tel:+380671234567">+380 67 123-45-67</a></span>
+          </div>
+          <div class="info-item">
+            <span class="info-item-label">Локація</span>
+            <span class="info-item-value">Київ, Україна · Працюю дистанційно</span>
+          </div>
+        </div>
+        <div class="section-divider"></div>
+        <div class="availability">
+          <div class="availability-dot" aria-hidden="true"></div>
+          <span>Доступна для нових проектів</span>
+        </div>
+        <div class="section-divider"></div>
+        <div>
+          <p class="info-item-label" style="margin-bottom:1rem;">Соціальні мережі</p>
+          <div class="social-links">
+            <a href="#" aria-label="Behance профіль">Behance</a>
+            <a href="#" aria-label="Instagram профіль">Insta</a>
+            <a href="#" aria-label="LinkedIn профіль">LinkedIn</a>
+          </div>
+        </div>
+        <div class="section-divider"></div>
+        <picture>
+          <source
+            media="(min-width: 900px)"
+            srcset="https://images.unsplash.com/photo-1485988412941-77a35537dae4?w=500&q=80&fm=webp"
+            type="image/webp">
+          <source
+            media="(min-width: 400px)"
+            srcset="https://images.unsplash.com/photo-1485988412941-77a35537dae4?w=300&q=80">
+          <img
+            src="https://images.unsplash.com/photo-1485988412941-77a35537dae4?w=300&q=80"
+            alt="Аня Ковальська в дизайн-студії за роботою"
+            style="width:100%; height: 200px; object-fit: cover; filter: grayscale(20%);"
+            loading="lazy"
+            width="300" height="200">
+        </picture>
+      </aside>
+
+      <!-- RIGHT: Form -->
+      <section class="form-wrapper" aria-labelledby="form-heading">
+        <h2 id="form-heading">Форма зв'язку</h2>
+
+        <form id="contactForm" novalidate aria-label="Форма запиту на проект">
+
+          <!-- FIELDSET 1: Personal data -->
+          <fieldset>
+            <legend>Ваші дані</legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Ім'я *</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="Наприклад: Олена Петренко"
+                  required
+                  autocomplete="name"
+                  aria-required="true">
+              </div>
+              <div class="form-group">
+                <label for="email">Email *</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="your@email.com"
+                  required
+                  autocomplete="email"
+                  aria-required="true">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Телефон (необов'язково)</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="+380XXXXXXXXX"
+                  pattern="^\+380\d{9}$"
+                  autocomplete="tel"
+                  aria-describedby="phone-hint">
+                <small id="phone-hint" style="font-family: var(--font-mono); font-size: 0.55rem; color: var(--muted); letter-spacing: 0.08em;">Формат: +380XXXXXXXXX</small>
+              </div>
+              <div class="form-group">
+                <label for="company">Компанія</label>
+                <input type="text" id="company" name="company" placeholder="Назва компанії або «Фізособа»" autocomplete="organization">
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- FIELDSET 2: Service type -->
+          <fieldset>
+            <legend>Тип послуги</legend>
+            <div class="form-row full" style="margin-bottom: 1rem;">
+              <div class="form-group">
+                <p id="service-label" style="font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.8rem;">
+                  Який вид роботи вас цікавить? *
+                </p>
+                <div class="radio-group" role="radiogroup" aria-labelledby="service-label" aria-required="true">
+                  <label class="radio-option">
+                    <input type="radio" name="service" value="branding" required>
+                    <span>Брендинг</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="service" value="logo">
+                    <span>Логотип</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="service" value="ui">
+                    <span>UI/UX</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="service" value="illustration">
+                    <span>Ілюстрація</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="service" value="other">
+                    <span>Інше</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="budget">Бюджет</label>
+                <select id="budget" name="budget" aria-label="Оберіть орієнтовний бюджет">
+                  <option value="" disabled selected>Оберіть орієнтовний бюджет</option>
+                  <optgroup label="Малий бізнес">
+                    <option value="3500-6000">3 500 — 6 000 ₴</option>
+                    <option value="6000-12000">6 000 — 12 000 ₴</option>
+                  </optgroup>
+                  <optgroup label="Середній та великий бізнес">
+                    <option value="12000-22000">12 000 — 22 000 ₴</option>
+                    <option value="22000+">від 22 000 ₴</option>
+                  </optgroup>
+                  <optgroup label="Стартапи">
+                    <option value="flexible">Гнучкий / обговоримо</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="deadline">Бажані терміни</label>
+                <select id="deadline" name="deadline" aria-label="Оберіть бажані терміни">
+                  <option value="" disabled selected>Оберіть терміни</option>
+                  <option value="1week">До 1 тижня (терміново +30%)</option>
+                  <option value="2weeks">1–2 тижні</option>
+                  <option value="1month">До 1 місяця</option>
+                  <option value="flexible">Без обмежень</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- FIELDSET 3: Project details -->
+          <fieldset>
+            <legend>Деталі проекту</legend>
+            <div class="form-row full">
+              <div class="form-group">
+                <label for="message">Опишіть ваш проект *</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  placeholder="Розкажіть про компанію, цільову аудиторію, задачу, натхнення..."
+                  required
+                  aria-required="true"
+                  minlength="20"
+                  rows="5"></textarea>
+              </div>
+            </div>
+            <div class="form-row full" style="margin-top: 1rem;">
+              <div class="form-group">
+                <p id="source-label" style="font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.8rem;">Як ви дізналися про мене?</p>
+                <div class="checkbox-group" role="group" aria-labelledby="source-label">
+                  <label class="check-option">
+                    <input type="checkbox" name="source" value="behance">
+                    <span>Behance</span>
+                  </label>
+                  <label class="check-option">
+                    <input type="checkbox" name="source" value="instagram">
+                    <span>Instagram</span>
+                  </label>
+                  <label class="check-option">
+                    <input type="checkbox" name="source" value="recommendation">
+                    <span>Рекомендація</span>
+                  </label>
+                  <label class="check-option">
+                    <input type="checkbox" name="source" value="google">
+                    <span>Google</span>
+                  </label>
+                  <label class="check-option">
+                    <input type="checkbox" name="source" value="other">
+                    <span>Інше</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- FIELDSET 4: Agreement -->
+          <fieldset>
+            <legend>Підтвердження</legend>
+            <div class="form-row full">
+              <label class="check-option" style="align-items: flex-start; gap: 1rem;">
+                <input type="checkbox" name="agree" required aria-required="true" style="margin-top: 2px;">
+                <span style="font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.05em; color: var(--muted); text-transform: none; line-height: 1.6;">
+                  Я погоджуюсь на обробку персональних даних відповідно до <a href="#" style="color: var(--accent);">Політики конфіденційності</a>. *
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-submit">
+            <button type="submit" class="btn-submit" aria-label="Надіслати запит на проект">
+              Надіслати запит
+            </button>
+            <p class="form-note">Відповідаю протягом 24 год.<br>Поля з * обов'язкові.</p>
+          </div>
+        </form>
+
+        <div class="form-success" id="formSuccess" role="alert" aria-live="polite" tabindex="-1">
+          <h3>Отримала!</h3>
+          <p>Дякую за заявку. Я зв'яжусь з вами найближчим часом.</p>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer>
+    <div>© 2025 Аня Ковальська</div>
+    <nav class="footer-links" aria-label="Посилання у підвалі">
+      <a href="index.html">Головна</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="contacts.html">Контакти</a>
+    </nav>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/contacts.js" defer></script>
+</body>
+</html>

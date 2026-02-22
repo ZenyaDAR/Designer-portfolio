@@ -1,0 +1,1032 @@
+/* ============================================================
+   PORTFOLIO — АНЯ КОВАЛЬСЬКА
+   style.css — Unified stylesheet for all 3 pages
+   ============================================================ */
+
+/* ============================================================
+   1. RESET + ROOT
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0a0a0a;
+  --surface: #111;
+  --accent: #e8ff47;
+  --accent2: #ff4757;
+  --text: #f0ece4;
+  --muted: #888;
+  --border: #222;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Cormorant Garamond', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ============================================================
+   2. NOISE OVERLAY
+   ============================================================ */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   3. CUSTOM CURSOR
+   ============================================================ */
+#cursorDot {
+  position: fixed; top: 0; left: 0; z-index: 9999;
+  pointer-events: none;
+  width: 8px; height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s;
+}
+
+#cursorRing {
+  position: fixed; top: 0; left: 0; z-index: 9998;
+  pointer-events: none;
+  width: 36px; height: 36px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease, width 0.3s, height 0.3s, border-color 0.3s, opacity 0.3s;
+  opacity: 0.6;
+}
+
+body:has(a:hover) #cursorRing,
+body:has(button:hover) #cursorRing {
+  width: 60px; height: 60px;
+  border-color: var(--accent2);
+  opacity: 0.8;
+}
+
+/* ============================================================
+   4. PAGE LOADER
+   ============================================================ */
+#loader {
+  position: fixed; inset: 0; z-index: 10000;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  transition: opacity 0.6s ease;
+}
+
+#loader.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader-inner {
+  display: flex; flex-direction: column; align-items: center; gap: 2rem;
+}
+
+.loader-logo {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  letter-spacing: 0.15em;
+  color: var(--text);
+  animation: loaderPulse 1.2s ease-in-out infinite;
+}
+
+.loader-logo span { color: var(--accent); }
+
+@keyframes loaderPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.loader-bar {
+  width: 200px; height: 1px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.loader-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 0;
+  animation: loaderFill 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes loaderFill {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* ============================================================
+   5. HEADER
+   ============================================================ */
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.5rem 4rem;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.4s, background 0.4s, backdrop-filter 0.4s;
+}
+
+header.scrolled {
+  border-color: var(--border);
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(20px);
+}
+
+/* ============================================================
+   6. LOGO
+   ============================================================ */
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.12em;
+  color: var(--text);
+  text-decoration: none;
+  position: relative;
+}
+
+.logo span { color: var(--accent); }
+
+.logo::after {
+  content: '';
+  position: absolute; bottom: -2px; left: 0; width: 0; height: 1px;
+  background: var(--accent);
+  transition: width 0.4s;
+}
+
+.logo:hover::after { width: 100%; }
+
+/* ============================================================
+   7. NAVIGATION
+   ============================================================ */
+nav { display: flex; gap: 2.5rem; align-items: center; }
+
+nav a {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+
+nav a::before {
+  content: attr(data-num);
+  position: absolute; top: -1em; left: 0;
+  font-size: 0.55rem; color: var(--accent); opacity: 0;
+  transition: opacity 0.3s;
+}
+
+nav a:hover { color: var(--text); }
+nav a:hover::before { opacity: 1; }
+nav a.active,
+nav a[aria-current="page"] { color: var(--accent); }
+
+/* ============================================================
+   8. FOOTER
+   ============================================================ */
+footer {
+  padding: 4rem;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.1em; color: var(--muted);
+}
+
+footer a { color: var(--muted); text-decoration: none; transition: color 0.3s; }
+footer a:hover { color: var(--accent); }
+.footer-links { display: flex; gap: 2rem; }
+
+/* ============================================================
+   9. SHARED UTILITIES
+   ============================================================ */
+
+/* Section label */
+.section-label {
+  font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+
+.section-label::before {
+  content: ''; display: block; width: 30px; height: 1px; background: var(--accent);
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-block;
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+  background: var(--accent); color: #000;
+  padding: 1rem 2.5rem;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.2s;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+
+.btn-primary:hover { background: #fff; transform: translateY(-2px); }
+
+.btn-ghost {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.2rem;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.btn-ghost:hover { color: var(--text); border-color: var(--text); }
+
+/* Badge */
+.badge {
+  display: inline-block;
+  font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.1em;
+  background: var(--accent); color: #000;
+  padding: 0.2rem 0.5rem;
+  vertical-align: middle; margin-left: 0.5rem;
+}
+
+/* Animated grid background */
+.grid-decoration {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.25;
+  animation: gridPan 30s linear infinite;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ============================================================
+   10. KEYFRAMES
+   ============================================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gridPan {
+  from { background-position: 0 0; }
+  to { background-position: 60px 60px; }
+}
+
+@keyframes heroReveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0% 0 0); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.3); }
+}
+
+/* ============================================================
+   11. PAGE HERO (catalog + contacts)
+   ============================================================ */
+.page-hero {
+  padding: 12rem 4rem 6rem;
+  border-bottom: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+
+.page-hero-label {
+  font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 1rem;
+  position: relative; z-index: 1;
+  animation: fadeUp 0.8s 0.2s both;
+}
+
+.page-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 8vw, 7rem);
+  line-height: 0.9;
+  position: relative; z-index: 1;
+  animation: fadeUp 0.8s 0.4s both;
+}
+
+.page-hero-sub {
+  font-family: var(--font-body); font-style: italic;
+  color: var(--muted); max-width: 500px; margin-top: 1.5rem;
+  position: relative; z-index: 1;
+  animation: fadeUp 0.8s 0.6s both;
+}
+
+/* ============================================================
+   12. INDEX — HERO
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-left {
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 10rem 4rem 5rem;
+  position: relative; z-index: 2;
+}
+
+.hero-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 1.5rem;
+  animation: fadeUp 1s 0.2s both;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 10vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  animation: fadeUp 1s 0.4s both;
+}
+
+.hero-title .line2 { color: var(--accent); display: block; }
+
+.hero-subtitle {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.2rem; color: var(--muted);
+  margin-top: 2rem;
+  max-width: 380px;
+  animation: fadeUp 1s 0.6s both;
+}
+
+.hero-cta {
+  display: flex; gap: 1.5rem; align-items: center; margin-top: 3rem;
+  animation: fadeUp 1s 0.8s both;
+}
+
+.hero-right {
+  position: relative; overflow: hidden;
+}
+
+.hero-img-wrap {
+  position: absolute; inset: 0;
+  animation: heroReveal 1.2s 0.3s both;
+}
+
+.hero-img-wrap picture,
+.hero-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: grayscale(30%) contrast(1.1);
+}
+
+.hero-img-wrap::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, var(--bg) 0%, transparent 30%),
+              linear-gradient(to top, var(--bg) 0%, transparent 40%);
+}
+
+/* ============================================================
+   13. INDEX — MARQUEE
+   ============================================================ */
+.marquee-wrap {
+  overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 1rem 0;
+  background: var(--surface);
+}
+
+.marquee-track {
+  display: flex; gap: 4rem;
+  animation: marquee 20s linear infinite;
+  width: max-content;
+}
+
+.marquee-item {
+  font-family: var(--font-display); font-size: 1.1rem; letter-spacing: 0.1em;
+  color: var(--muted); white-space: nowrap;
+  display: flex; align-items: center; gap: 1rem;
+}
+
+.marquee-item span { color: var(--accent); font-size: 0.6rem; }
+
+/* ============================================================
+   14. INDEX — ABOUT
+   ============================================================ */
+.about {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+  padding: 8rem 4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.about-text h2 {
+  font-family: var(--font-display); font-size: clamp(2.5rem, 4vw, 3.5rem);
+  line-height: 1.1; margin-bottom: 1.5rem;
+}
+
+.about-text p { color: var(--muted); font-size: 1rem; margin-bottom: 1rem; }
+
+.about-stats { display: flex; flex-direction: column; justify-content: center; gap: 2.5rem; }
+
+.stat {
+  border-left: 1px solid var(--border); padding-left: 2rem;
+  transition: border-color 0.3s;
+}
+
+.stat:hover { border-color: var(--accent); }
+
+.stat-num {
+  font-family: var(--font-display); font-size: 4rem; color: var(--accent); line-height: 1;
+}
+
+.stat-label {
+  font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--muted);
+}
+
+/* ============================================================
+   15. INDEX — SERVICES / PRICE TABLE
+   ============================================================ */
+.services {
+  padding: 8rem 4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.services h2 {
+  font-family: var(--font-display); font-size: clamp(2.5rem, 4vw, 3.5rem);
+  margin-bottom: 3rem;
+}
+
+.price-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.price-table thead tr {
+  border-bottom: 1px solid var(--accent);
+}
+
+.price-table thead th {
+  font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--accent); text-align: left; padding: 1rem 1.5rem 1rem 0;
+}
+
+.price-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+
+.price-table tbody tr:hover { background: rgba(232,255,71,0.03); }
+
+.price-table td {
+  padding: 1.2rem 1.5rem 1.2rem 0;
+  color: var(--muted);
+}
+
+.price-table td:first-child { color: var(--text); font-weight: 300; }
+
+.price-table tfoot td {
+  padding: 1.5rem 1.5rem 0 0;
+  font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.1em;
+  color: var(--muted); font-style: italic;
+}
+
+/* ============================================================
+   16. CATALOG — FILTER
+   ============================================================ */
+.filter-bar {
+  padding: 2rem 4rem;
+  display: flex; gap: 0.8rem; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.filter-btn {
+  font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+  background: none; border: 1px solid var(--border);
+  color: var(--muted); padding: 0.5rem 1.2rem;
+  cursor: none; transition: all 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
+
+/* Portfolio items filtered state */
+.portfolio-item {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.portfolio-item.filtered-out {
+  opacity: 0.12;
+  pointer-events: none;
+  transform: scale(0.97);
+}
+
+/* ============================================================
+   17. CATALOG — COMPARISON TABLE
+   ============================================================ */
+.compare-section {
+  padding: 5rem 4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.compare-section h2 {
+  font-family: var(--font-display); font-size: clamp(2rem, 3vw, 3rem); margin-bottom: 2rem;
+}
+
+.compare-table {
+  width: 100%; border-collapse: collapse; font-size: 0.9rem;
+}
+
+.compare-table th,
+.compare-table td { padding: 1rem 1.5rem; text-align: center; border: 1px solid var(--border); }
+
+.compare-table thead th {
+  font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+  background: var(--surface);
+}
+
+.compare-table thead th:first-child { background: transparent; border: none; }
+.compare-table thead th.highlight { color: var(--accent); border-color: var(--accent); }
+
+.compare-table tbody th {
+  font-family: var(--font-body); font-weight: 300; text-align: left; color: var(--muted); border-left: none;
+}
+
+.compare-table tfoot td {
+  font-family: var(--font-mono); font-size: 0.7rem; font-weight: 400; background: var(--surface);
+}
+
+.compare-table tfoot td.highlight {
+  color: var(--accent); background: rgba(232,255,71,0.08); border-color: var(--accent);
+}
+
+.check { color: var(--accent); font-size: 1rem; }
+.cross { color: var(--muted); }
+
+.colspan-header {
+  background: var(--accent) !important; color: #000 !important;
+  border-color: var(--accent) !important; letter-spacing: 0.15em;
+}
+
+/* ============================================================
+   18. CATALOG — PORTFOLIO GRID
+   ============================================================ */
+.portfolio-section { padding: 5rem 4rem; }
+
+.portfolio-section h2 {
+  font-family: var(--font-display); font-size: clamp(2rem, 3vw, 3rem); margin-bottom: 3rem;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5px;
+  background: var(--border);
+}
+
+.portfolio-item {
+  position: relative; overflow: hidden;
+  aspect-ratio: 4/3;
+  background: var(--surface);
+}
+
+.portfolio-item:first-child { grid-column: span 2; aspect-ratio: auto; min-height: 400px; }
+
+.portfolio-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: grayscale(20%) contrast(1.05);
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.6s;
+}
+
+.portfolio-item:hover img { transform: scale(1.06); filter: grayscale(0%) contrast(1.1); }
+
+.portfolio-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.4s;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 2rem;
+}
+
+.portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+.portfolio-overlay-tag {
+  font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+}
+
+.portfolio-overlay-title { font-family: var(--font-display); font-size: 1.8rem; color: var(--text); }
+
+.portfolio-overlay-link {
+  display: inline-block; margin-top: 1rem;
+  font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); text-decoration: none;
+  border-bottom: 1px solid var(--accent); padding-bottom: 2px;
+  transition: opacity 0.3s;
+}
+
+/* (audio section removed — catalog now uses .showreel video) */
+
+/* ============================================================
+   20. CONTACTS — LAYOUT
+   ============================================================ */
+.contact-layout {
+  display: grid; grid-template-columns: 1fr 1.5fr;
+  min-height: calc(100vh - 200px);
+}
+
+.contact-info {
+  padding: 6rem 4rem;
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 3rem;
+}
+
+.contact-info h2 { font-family: var(--font-display); font-size: 2.5rem; }
+
+.info-block { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.info-item { display: flex; flex-direction: column; gap: 0.3rem; }
+
+.info-item-label {
+  font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--muted);
+}
+
+.info-item-value { font-size: 1rem; color: var(--text); }
+.info-item-value a { color: var(--accent); text-decoration: none; }
+.info-item-value a:hover { text-decoration: underline; }
+
+.section-divider { height: 1px; background: var(--border); }
+
+.availability {
+  display: flex; align-items: center; gap: 1rem;
+  font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+}
+
+.availability-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #4ade80; box-shadow: 0 0 8px #4ade80;
+  animation: pulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.social-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.social-links a {
+  font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  border: 1px solid var(--border); padding: 0.5rem 1rem;
+  transition: all 0.3s;
+}
+
+.social-links a:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ============================================================
+   21. CONTACTS — FORM
+   ============================================================ */
+.form-wrapper { padding: 6rem 4rem; }
+
+.form-wrapper h2 { font-family: var(--font-display); font-size: 2.5rem; margin-bottom: 2.5rem; }
+
+form { display: flex; flex-direction: column; }
+
+fieldset {
+  display: flex;
+  flex-direction: column;
+  border: none; border-top: 1px solid var(--border);
+  padding: 2rem 0 1.5rem; margin: 0;
+}
+
+legend {
+  font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--accent); padding: 0 1rem 0 0;
+  float: left; width: 100%; margin-bottom: 1.5rem;
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+.form-row.full { grid-template-columns: 1fr; }
+
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+
+label {
+  font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); transition: color 0.3s;
+}
+
+.form-group:focus-within label { color: var(--accent); }
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+textarea,
+select {
+  background: transparent;
+  border: none; border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-body); font-size: 1rem;
+  padding: 0.8rem 0;
+  outline: none;
+  transition: border-color 0.3s;
+  width: 100%;
+}
+
+input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+input::placeholder, textarea::placeholder { color: var(--muted); font-style: italic; }
+input:invalid:not(:placeholder-shown) { border-color: var(--accent2); }
+textarea { resize: vertical; min-height: 120px; }
+select { cursor: none; }
+select option { background: #1a1a1a; }
+select optgroup { background: #111; font-style: normal; }
+
+/* Radio + Checkbox */
+.radio-group,
+.checkbox-group { display: flex; gap: 1.5rem; flex-wrap: wrap; padding: 0.5rem 0; }
+
+.radio-option,
+.check-option { display: flex; align-items: center; gap: 0.6rem; cursor: none; }
+
+.radio-option input[type="radio"],
+.check-option input[type="checkbox"] {
+  appearance: none;
+  width: 16px; height: 16px;
+  border: 1px solid var(--border);
+  background: transparent; cursor: none;
+  position: relative; flex-shrink: 0;
+  transition: border-color 0.3s;
+}
+
+.radio-option input[type="radio"] { border-radius: 50%; }
+
+.radio-option input[type="radio"]:checked,
+.check-option input[type="checkbox"]:checked { border-color: var(--accent); background: var(--accent); }
+
+.radio-option input[type="radio"]:checked::after {
+  content: '';
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 6px; height: 6px; border-radius: 50%; background: #000;
+}
+
+.check-option input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  font-size: 10px; color: #000; line-height: 1;
+}
+
+.radio-option label,
+.check-option label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.05em;
+  color: var(--muted); cursor: none; text-transform: none; transition: color 0.3s;
+}
+
+.radio-option:has(input:checked) label,
+.check-option:has(input:checked) label { color: var(--text); }
+
+/* Submit */
+.form-submit {
+  padding: 2rem 0 0; border-top: 1px solid var(--border);
+  display: flex; align-items: center; gap: 2rem;
+}
+
+.btn-submit {
+  display: inline-block;
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+  background: var(--accent); color: #000;
+  border: none; padding: 1.1rem 3rem;
+  cursor: none; transition: background 0.3s, transform 0.2s;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  position: relative; overflow: hidden;
+}
+
+.btn-submit::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: #fff; transform: translateX(-100%) skewX(-15deg);
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn-submit:hover::before { transform: translateX(200%) skewX(-15deg); }
+.btn-submit:hover { transform: translateY(-2px); }
+
+.form-note {
+  font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.08em; color: var(--muted);
+}
+
+/* Success state */
+.form-success {
+  display: none; text-align: center; padding: 4rem 2rem;
+  outline: none;
+}
+
+.form-success.show { display: block; }
+
+.form-success h3 {
+  font-family: var(--font-display); font-size: 3rem; color: var(--accent); margin-bottom: 1rem;
+}
+
+.form-success p { color: var(--muted); font-style: italic; }
+
+/* ============================================================
+   22. SHOWREEL VIDEO (index)
+   ============================================================ */
+.showreel {
+  padding: 4rem 4rem 8rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.showreel h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 3rem);
+  margin-bottom: 2rem;
+}
+
+.showreel video {
+  max-height: 100%;
+  width: 100%;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: block;
+}
+
+/* ============================================================
+   23. MEDIA QUERIES
+   ============================================================ */
+
+/* ── 1024px: padding reduction ── */
+@media (max-width: 1024px) {
+  header { padding: 1.5rem 3rem; }
+
+  .hero-left,
+  .about,
+  .services,
+  .showreel { padding-left: 3rem; padding-right: 3rem; }
+
+  .page-hero,
+  .filter-bar,
+  .compare-section,
+  .portfolio-section { padding-left: 3rem; padding-right: 3rem; }
+
+  .contact-info,
+  .form-wrapper { padding-left: 3rem; padding-right: 3rem; }
+
+  footer { padding: 3rem; }
+}
+
+/* ── 900px: major layout collapse ── */
+@media (max-width: 900px) {
+  header { padding: 1.5rem 2rem; }
+
+  /* Index */
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 8rem 2rem 4rem; }
+  .about { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 2rem; }
+
+  .services { padding: 5rem 2rem; overflow-x: auto; }
+  .price-table { min-width: 600px; }
+
+  .showreel { padding: 3rem 2rem 5rem; }
+
+  /* Catalog */
+  .page-hero { padding: 10rem 2rem 4rem; }
+  .filter-bar { padding: 1.5rem 2rem; }
+
+  .compare-section { padding: 4rem 2rem; overflow-x: auto; }
+  .compare-table { min-width: 560px; }
+
+  .portfolio-section { padding: 4rem 2rem; }
+  .portfolio-grid { grid-template-columns: 1fr 1fr; }
+  .portfolio-item:first-child { grid-column: span 2; }
+
+  /* Contacts */
+  .contact-layout { grid-template-columns: 1fr; }
+  .contact-info { padding: 4rem 2rem; border-right: none; border-bottom: 1px solid var(--border); }
+  .form-wrapper { padding: 4rem 2rem; }
+  .form-row { grid-template-columns: 1fr; }
+
+  /* Footer */
+  footer { padding: 2rem; flex-direction: column; gap: 1rem; text-align: center; }
+  .footer-links { justify-content: center; }
+}
+
+/* ── 600px: single-col portfolio, font shrink, table scroll ── */
+@media (max-width: 600px) {
+  /* Portfolio grid */
+  .portfolio-grid { grid-template-columns: 1fr; }
+  .portfolio-item:first-child { grid-column: span 1; min-height: 280px; }
+
+  /* Hero title */
+  .hero-title { font-size: clamp(3.5rem, 14vw, 5rem); }
+
+  /* Marquee */
+  .marquee-track { gap: 2rem; animation-duration: 14s; }
+  .marquee-item { font-size: 0.9rem; }
+
+  /* Price table */
+  .price-table { font-size: 0.85rem; min-width: 480px; }
+  .price-table td, .price-table th { padding: 0.9rem 0.8rem 0.9rem 0; }
+
+  /* Compare table */
+  .compare-table { min-width: 480px; font-size: 0.8rem; }
+  .compare-table th, .compare-table td { padding: 0.6rem 0.8rem; }
+
+  /* Fieldsets */
+  fieldset { padding: 1.5rem 0 1rem; }
+  legend { font-size: 0.6rem; }
+}
+
+/* ── 480px: extra-small phones ── */
+@media (max-width: 480px) {
+  /* Header nav */
+  header { flex-direction: column; gap: 1rem; padding: 1.2rem 1.5rem; }
+  nav { gap: 1.5rem; }
+  nav a::before { display: none; }
+
+  /* Loader */
+  .loader-logo { font-size: 2.2rem; }
+  .loader-bar { width: 140px; }
+
+  /* Hero */
+  .hero-left { padding: 7rem 1.5rem 3rem; }
+  .hero-tag { font-size: 0.6rem; }
+  .hero-subtitle { font-size: 1rem; margin-top: 1.2rem; }
+  .hero-cta { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+  .btn-primary { width: 100%; text-align: center; }
+
+  /* About */
+  .about { padding: 4rem 1.5rem; gap: 2.5rem; }
+  .about-text h2 { font-size: 2.2rem; }
+  .stat-num { font-size: 3rem; }
+  .about-stats { gap: 2rem; }
+
+  /* Price table */
+  .price-table { font-size: 0.78rem; min-width: 420px; }
+  .services h2 { font-size: 2rem; }
+
+  /* Showreel */
+  .showreel { padding: 2.5rem 1.5rem 4rem; }
+  .showreel h2 { font-size: 1.8rem; margin-bottom: 1.2rem; }
+
+  /* Page hero */
+  .page-hero { padding: 8rem 1.5rem 3rem; }
+  .page-hero h1 { font-size: clamp(3rem, 12vw, 4.5rem); }
+  .page-hero-sub { font-size: 0.95rem; }
+
+  /* Marquee */
+  .marquee-track { gap: 1.5rem; }
+  .marquee-item { font-size: 0.8rem; }
+
+  /* Compare table */
+  .compare-section h2 { font-size: 1.8rem; }
+  .compare-table { min-width: 420px; font-size: 0.75rem; }
+
+  /* Portfolio overlay */
+  .portfolio-overlay-title { font-size: 1.4rem; }
+  .portfolio-overlay { padding: 1.2rem; }
+
+  /* Contacts */
+  .contact-info { padding: 3rem 1.5rem; gap: 2rem; }
+  .contact-info h2 { font-size: 2rem; }
+  .form-wrapper { padding: 3rem 1.5rem; }
+  .form-wrapper h2 { font-size: 2rem; }
+  .form-submit { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .btn-submit { width: 100%; text-align: center; }
+  .social-links { flex-wrap: wrap; }
+
+  /* Radio / checkbox */
+  .radio-group { gap: 1rem; }
+  .checkbox-group { gap: 0.8rem; }
+  .radio-option label, .check-option label { font-size: 0.65rem; }
+
+  /* Footer */
+  footer { padding: 1.5rem; gap: 0.8rem; }
+  .footer-links { gap: 1.2rem; }
+}
+
+/* ── hover:none: hide custom cursor on touch devices ── */
+@media (hover: none) {
+  body { cursor: auto; }
+  #cursorDot, #cursorRing { display: none; }
+}

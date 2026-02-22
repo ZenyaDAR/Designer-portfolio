@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Аня Ковальська — графічний дизайнер. Логотипи, брендинг, UI/UX. Яскравий стиль, точна концепція.">
+  <meta property="og:title" content="Аня Ковальська — Графічний Дизайнер">
+  <meta property="og:description" content="Портфоліо графічного дизайнера. Брендинг, ілюстрація, UI/UX.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anya-design.ua">
+  <meta property="og:image" content="https://picsum.photos/1200/630?random=10">
+  <title>Аня Ковальська — Графічний Дизайнер</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- PAGE LOADER -->
+  <div id="loader" role="status" aria-label="Завантаження сторінки">
+    <div class="loader-inner">
+      <div class="loader-logo">АНЯ<span>.</span>КВЛ</div>
+      <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div id="cursorDot" aria-hidden="true"></div>
+  <div id="cursorRing" aria-hidden="true"></div>
+
+  <header id="header">
+    <a href="index.html" class="logo" aria-label="АНЯ.КВЛ — Аня Ковальська, на головну">АНЯ<span>.</span>КВЛ</a>
+    <nav aria-label="Основна навігація">
+      <a href="index.html" data-num="01" class="active" aria-current="page">Головна</a>
+      <a href="catalog.html" data-num="02">Каталог</a>
+      <a href="contacts.html" data-num="03">Контакти</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" aria-label="Головний екран">
+      <div class="hero-left">
+        <p class="hero-tag">Графічний дизайнер · Київ, Україна</p>
+        <h1 class="hero-title">
+          Дизайн<br>
+          <span class="line2">що говорить</span>
+        </h1>
+        <p class="hero-subtitle">
+          Перетворюю ідеї на візуальні системи, які запам'ятовуються і продають.
+        </p>
+        <div class="hero-cta">
+          <a href="catalog.html" class="btn-primary">Переглянути роботи</a>
+          <a href="contacts.html" class="btn-ghost">Обговорити проект →</a>
+        </div>
+      </div>
+      <div class="hero-right" aria-hidden="true">
+        <div class="hero-img-wrap">
+          <picture>
+            <source
+              media="(min-width: 1200px)"
+              srcset="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80&fm=webp"
+              type="image/webp">
+            <source
+              media="(min-width: 600px)"
+              srcset="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80">
+            <img
+              src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80"
+              alt="Аня Ковальська — графічний дизайнер за роботою у студії"
+              loading="eager"
+              fetchpriority="high"
+              width="900" height="600">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">Брендинг <span>✦</span></span>
+        <span class="marquee-item">Ілюстрація <span>✦</span></span>
+        <span class="marquee-item">UI/UX Дизайн <span>✦</span></span>
+        <span class="marquee-item">Логотип <span>✦</span></span>
+        <span class="marquee-item">Айдентика <span>✦</span></span>
+        <span class="marquee-item">Моушн <span>✦</span></span>
+        <span class="marquee-item">Друкована продукція <span>✦</span></span>
+        <!-- duplicate for seamless loop -->
+        <span class="marquee-item">Брендинг <span>✦</span></span>
+        <span class="marquee-item">Ілюстрація <span>✦</span></span>
+        <span class="marquee-item">UI/UX Дизайн <span>✦</span></span>
+        <span class="marquee-item">Логотип <span>✦</span></span>
+        <span class="marquee-item">Айдентика <span>✦</span></span>
+        <span class="marquee-item">Моушн <span>✦</span></span>
+        <span class="marquee-item">Друкована продукція <span>✦</span></span>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="about reveal" aria-labelledby="about-heading">
+      <div class="about-text">
+        <p class="section-label">Про мене</p>
+        <h2 id="about-heading">7 років.<br>200+ проектів.</h2>
+        <p>Я — графічний дизайнер, що спеціалізується на брендингу та візуальній комунікації. Допомагаю малому бізнесу та стартапам виглядати впевнено і виразно.</p>
+        <p>Кожен проект — це баланс між естетикою та функцією. Дизайн має не лише виглядати добре — він має працювати.</p>
+      </div>
+      <div class="about-stats" aria-label="Статистика">
+        <div class="stat">
+          <div class="stat-num" aria-label="200 плюс завершених проектів">200+</div>
+          <div class="stat-label">Завершених проектів</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" aria-label="7 років досвіду">7</div>
+          <div class="stat-label">Років досвіду</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" aria-label="98 відсотків задоволених клієнтів">98%</div>
+          <div class="stat-label">Задоволених клієнтів</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES / PRICE TABLE -->
+    <section class="services reveal" aria-labelledby="services-heading">
+      <p class="section-label">Послуги та ціни</p>
+      <h2 id="services-heading">Прайс-лист</h2>
+      <table class="price-table" role="table" aria-label="Прайс-лист послуг дизайнера">
+        <thead>
+          <tr>
+            <th scope="col">Послуга</th>
+            <th scope="col">Що включає</th>
+            <th scope="col">Терміни</th>
+            <th scope="col">Ціна</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Логотип</td>
+            <td>3 концепції, 2 правки, усі формати</td>
+            <td>5–7 днів</td>
+            <td>від 3 500 ₴</td>
+          </tr>
+          <tr>
+            <td>Брендинг <span class="badge">popular</span></td>
+            <td>Логотип + фірмовий стиль + гайдлайн</td>
+            <td>14–21 день</td>
+            <td>від 12 000 ₴</td>
+          </tr>
+          <tr>
+            <td>UI/UX Дизайн</td>
+            <td>Вайрфрейми + прототип у Figma</td>
+            <td>10–14 днів</td>
+            <td>від 8 000 ₴</td>
+          </tr>
+          <tr>
+            <td>Ілюстрація</td>
+            <td>Авторська ілюстрація (1 шт.)</td>
+            <td>3–5 днів</td>
+            <td>від 1 800 ₴</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4">* Ціни орієнтовні. Точна вартість визначається після брифу. Терміновий порядок +30% до ціни.</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <!-- SHOWREEL VIDEO -->
+    <section class="showreel reveal" aria-labelledby="showreel-heading">
+      <p class="section-label">Showreel</p>
+      <h2 id="showreel-heading">Процес у дії</h2>
+      <video
+        controls
+        preload="metadata"
+        poster="https://images.unsplash.com/photo-1541462608143-67571c6738dd?w=1200&q=80"
+        aria-label="Відео шоурілу — процес роботи дизайнера">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        Ваш браузер не підтримує відтворення відео.
+        <a href="https://www.w3schools.com/html/mov_bbb.mp4">Завантажити відео</a>.
+      </video>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>© 2025 Аня Ковальська. Усі права захищено.</div>
+    <nav class="footer-links" aria-label="Посилання у підвалі">
+      <a href="index.html">Головна</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="contacts.html">Контакти</a>
+    </nav>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

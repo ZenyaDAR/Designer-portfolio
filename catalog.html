@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Каталог робіт Аня Ковальська — логотипи, брендинг, UI/UX, ілюстрація. Перегляньте портфоліо графічного дизайнера.">
+  <meta property="og:title" content="Каталог — Аня Ковальська, Графічний Дизайнер">
+  <meta property="og:description" content="Портфоліо: брендинг, ілюстрація, UI/UX, логотипи та фірмовий стиль.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://picsum.photos/1200/630?random=20">
+  <title>Каталог — Аня Ковальська</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- PAGE LOADER -->
+  <div id="loader" role="status" aria-label="Завантаження сторінки">
+    <div class="loader-inner">
+      <div class="loader-logo">АНЯ<span>.</span>КВЛ</div>
+      <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div id="cursorDot" aria-hidden="true"></div>
+  <div id="cursorRing" aria-hidden="true"></div>
+
+  <header>
+    <a href="index.html" class="logo" aria-label="АНЯ.КВЛ — Аня Ковальська, на головну">АНЯ<span>.</span>КВЛ</a>
+    <nav aria-label="Основна навігація">
+      <a href="index.html" data-num="01">Головна</a>
+      <a href="catalog.html" data-num="02" class="active" aria-current="page">Каталог</a>
+      <a href="contacts.html" data-num="03">Контакти</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero" aria-labelledby="catalog-heading">
+      <div class="grid-decoration" aria-hidden="true"></div>
+      <p class="page-hero-label">Портфоліо / 2020–2025</p>
+      <h1 id="catalog-heading">Вибрані<br>Роботи</h1>
+      <p class="page-hero-sub">Понад 200 проектів у сферах брендингу, ілюстрації та цифрового дизайну.</p>
+    </section>
+
+    <!-- FILTER -->
+    <div class="filter-bar" role="navigation" aria-label="Фільтр категорій">
+      <button class="filter-btn active" data-filter="all" aria-pressed="true">Усі</button>
+      <button class="filter-btn" data-filter="branding" aria-pressed="false">Брендинг</button>
+      <button class="filter-btn" data-filter="logo" aria-pressed="false">Логотип</button>
+      <button class="filter-btn" data-filter="ui" aria-pressed="false">UI/UX</button>
+      <button class="filter-btn" data-filter="illustration" aria-pressed="false">Ілюстрація</button>
+    </div>
+
+    <!-- COMPARISON TABLE -->
+    <section class="compare-section reveal" aria-labelledby="compare-heading">
+      <p class="section-label">Порівняння пакетів</p>
+      <h2 id="compare-heading">Що входить у пакети</h2>
+      <table class="compare-table" role="table" aria-label="Порівняння пакетів дизайн-послуг">
+        <thead>
+          <tr>
+            <th scope="col" style="border:none; background:transparent;"></th>
+            <th scope="col">Стартовий</th>
+            <th scope="col" class="highlight">Бізнес</th>
+            <th scope="col">Преміум</th>
+          </tr>
+          <tr>
+            <th colspan="4" class="colspan-header" scope="colgroup">Включені послуги</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Логотип</th>
+            <td><span class="check" aria-label="Так">✓</span></td>
+            <td><span class="check" aria-label="Так">✓</span></td>
+            <td><span class="check" aria-label="Так">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Фірмовий стиль</th>
+            <td><span class="cross" aria-label="Ні">—</span></td>
+            <td><span class="check" aria-label="Так">✓</span></td>
+            <td><span class="check" aria-label="Так">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Гайдлайн бренду</th>
+            <td><span class="cross" aria-label="Ні">—</span></td>
+            <td><span class="cross" aria-label="Ні">—</span></td>
+            <td><span class="check" aria-label="Так">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Ітерацій правок</th>
+            <td>2</td>
+            <td>4</td>
+            <td>Необмежено</td>
+          </tr>
+          <tr>
+            <th scope="row">Термін</th>
+            <td>7 днів</td>
+            <td>14 днів</td>
+            <td>21+ день</td>
+          </tr>
+          <tr>
+            <th scope="row">Підтримка після здачі</th>
+            <td>1 місяць</td>
+            <td>3 місяці</td>
+            <td>6 місяців</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>Вартість</td>
+            <td>від 3 500 ₴</td>
+            <td class="highlight">від 12 000 ₴</td>
+            <td>від 22 000 ₴</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <!-- PORTFOLIO GRID -->
+    <section class="portfolio-section reveal" aria-labelledby="portfolio-heading">
+      <p class="section-label">Вибрані проекти</p>
+      <h2 id="portfolio-heading">Останні роботи</h2>
+      <div class="portfolio-grid">
+
+        <article class="portfolio-item" data-category="branding">
+          <picture>
+            <source srcset="https://images.unsplash.com/photo-1600132806370-bf17e65e942f?w=900&q=80&fm=webp" type="image/webp" media="(min-width: 600px)">
+            <img src="https://images.unsplash.com/photo-1600132806370-bf17e65e942f?w=900&q=80" alt="Брендинг для кав'ярні Moka — логотип, упаковка, меню" loading="lazy" width="900" height="600">
+          </picture>
+          <div class="portfolio-overlay">
+            <p class="portfolio-overlay-tag">Брендинг</p>
+            <h3 class="portfolio-overlay-title">Moka Coffee</h3>
+            <a href="#" class="portfolio-overlay-link" aria-label="Переглянути проект Moka Coffee">Переглянути →</a>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="illustration">
+          <picture>
+            <source srcset="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80&fm=webp" type="image/webp">
+            <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80" alt="Ілюстрація для дитячої книги — персонажі та обкладинка" loading="lazy" width="600" height="450">
+          </picture>
+          <div class="portfolio-overlay">
+            <p class="portfolio-overlay-tag">Ілюстрація</p>
+            <h3 class="portfolio-overlay-title">Дитяча книга</h3>
+            <a href="#" class="portfolio-overlay-link" aria-label="Переглянути проект Дитяча книга">Переглянути →</a>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="ui">
+          <picture>
+            <source srcset="https://images.unsplash.com/photo-1545235617-9465d2a55698?w=600&q=80&fm=webp" type="image/webp">
+            <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?w=600&q=80" alt="UI дизайн мобільного додатку для трекінгу фінансів" loading="lazy" width="600" height="450">
+          </picture>
+          <div class="portfolio-overlay">
+            <p class="portfolio-overlay-tag">UI/UX</p>
+            <h3 class="portfolio-overlay-title">FinTrack App</h3>
+            <a href="#" class="portfolio-overlay-link" aria-label="Переглянути UI проект FinTrack">Переглянути →</a>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="logo">
+          <picture>
+            <source srcset="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&fm=webp" type="image/webp">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Логотип та фірмовий стиль для архітектурного бюро Arch+Form" loading="lazy" width="600" height="450">
+          </picture>
+          <div class="portfolio-overlay">
+            <p class="portfolio-overlay-tag">Логотип</p>
+            <h3 class="portfolio-overlay-title">Arch+Form</h3>
+            <a href="#" class="portfolio-overlay-link" aria-label="Переглянути проект Arch+Form">Переглянути →</a>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="branding">
+          <picture>
+            <source srcset="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80&fm=webp" type="image/webp">
+            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80" alt="Брендинг та дизайн для ІТ-компанії — повний фірмовий стиль" loading="lazy" width="600" height="450">
+          </picture>
+          <div class="portfolio-overlay">
+            <p class="portfolio-overlay-tag">Брендинг</p>
+            <h3 class="portfolio-overlay-title">NovaTech Brand</h3>
+            <a href="#" class="portfolio-overlay-link" aria-label="Переглянути проект NovaTech">Переглянути →</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- VIDEO SHOWREEL -->
+    <section class="showreel reveal" aria-labelledby="showreel-catalog-heading">
+      <p class="section-label">Showreel</p>
+      <h2 id="showreel-catalog-heading">Процес у дії</h2>
+      <video
+        controls
+        preload="metadata"
+        poster="https://images.unsplash.com/photo-1541462608143-67571c6738dd?w=1200&q=80"
+        aria-label="Відео шоурілу — процес роботи дизайнера">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        Ваш браузер не підтримує відтворення відео.
+        <a href="https://www.w3schools.com/html/mov_bbb.mp4">Завантажити відео</a>.
+      </video>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>© 2025 Аня Ковальська</div>
+    <nav class="footer-links" aria-label="Посилання у підвалі">
+      <a href="index.html">Головна</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="contacts.html">Контакти</a>
+    </nav>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+</body>
+</html>
